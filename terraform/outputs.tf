@@ -34,3 +34,24 @@ output "worker_service_account_id" {
 output "invoke_service_account_id" {
   value = yandex_iam_service_account.invoke.id
 }
+
+output "application_url" {
+  description = "Public HTTPS application URL"
+  value       = "https://${yandex_api_gateway.notes.domain}"
+}
+
+output "worker_container_id" {
+  value = yandex_serverless_container.worker.id
+}
+
+output "web_function_id" {
+  value = yandex_function.web.id
+}
+
+output "trigger_id" {
+  value = yandex_function_trigger.worker.id
+}
+
+output "worker_image" {
+  value = local.worker_image
+}

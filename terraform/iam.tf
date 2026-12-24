@@ -33,8 +33,9 @@ locals {
 
   invoke_roles = toset([
     "functions.functionInvoker",
-    "serverless.containers.invoker",
-    "ymq.reader"
+    "serverless-containers.containerInvoker",
+    "ymq.reader",
+    "viewer"
   ])
 }
 
