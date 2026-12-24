@@ -1,7 +1,7 @@
 import re
 import uuid
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 import ydb
 import ydb.iam
@@ -222,3 +222,62 @@ def fail_job(job_id, message):
         lease_owner=None,
         lease_until=None,
     )
+
+def acquire_job(job_id, stage, owner, lease_seconds=570):
+    now = utc_now()
+    until = now + timedelta(seconds=lease_seconds)
+
+    query = f"""
+        DECLARE $job_id AS Utf8;
+        DECLARE $stage AS Utf8;
+        DECLARE $owner AS Utf8;
+        DECLARE $now AS Timestamp;
+        DECLARE $until AS Timestamp;
+
+        UPDATE {table_name()}
+        SET lease_owner = $owner,
+            lease_until = $until,
+            updated_at = $now,
+            status = "PROCESSING"
+        WHERE job_id = $job_id
+          AND stage = $stage
+          AND status IN ("QUEUED", "PROCESSING")
+          AND (
+              lease_until IS NULL
+              OR lease_until < $now
+              OR lease_owner = $owner
+          );
+    """
+
+    execute(query, {
+        "$job_id": job_id,
+        "$stage": stage,
+        "$owner": owner,
+        "$now": now,
+        "$until": until,
+    })
+
+    job = get_job(job_id)
+
+    if job and job.get("lease_owner") == owner:
+        return job
+
+    return None
+
+
+def release_job(job_id, owner):
+    query = f"""
+        DECLARE $job_id AS Utf8;
+        DECLARE $owner AS Utf8;
+
+        UPDATE {table_name()}
+        SET lease_owner = NULL,
+            lease_until = NULL
+        WHERE job_id = $job_id
+          AND lease_owner = $owner;
+    """
+
+    execute(query, {
+        "$job_id": job_id,
+        "$owner": owner,
+    })

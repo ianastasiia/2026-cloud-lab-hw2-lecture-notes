@@ -1,0 +1,6 @@
+boto3>=1.35,<2
+ydb>=3.18,<4
+requests>=2.32,<3
+reportlab>=4,<5
+Flask>=3,<4
+gunicorn>=23,<24
