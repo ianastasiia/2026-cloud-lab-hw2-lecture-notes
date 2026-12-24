@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}
+Ошибка — Генератор конспектов
+{% endblock %}
+
+{% block content %}
+
+<section class="card form-card">
+
+    <h1>Ошибка</h1>
+
+    <div class="error">
+        {{ message }}
+    </div>
+
+    <a class="button" href="/">
+        Вернуться на главную
+    </a>
+
+</section>
+
+{% endblock %}

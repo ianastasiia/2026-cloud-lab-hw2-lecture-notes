@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}
+Список задач — Генератор конспектов
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Список задач</h1>
+
+        <div class="muted">
+            Всего задач: {{ jobs | length }}.
+            Время указано по Москве.
+        </div>
+    </div>
+
+    <a class="button" href="/">
+        + Новая задача
+    </a>
+</div>
+
+<section class="card">
+
+    <p class="muted">
+        Для получения актуальных статусов
+        <a href="/jobs">обновите страницу</a>.
+    </p>
+
+    {% if jobs %}
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дата и время</th>
+                        <th>Лекция и ID</th>
+                        <th>Ссылка на видео</th>
+                        <th>Статус</th>
+                        <th>Результат</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td>
+                            {{ job.created_at | datetime }}
+                        </td>
+
+                        <td>
+                            <strong>{{ job.title }}</strong>
+
+                            <span class="job-id">
+                                ID: {{ job.job_id }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="video-link">
+                                {{ job.video_url }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status {{ job.status }}">
+                                {{ status_labels.get(
+                                    job.status, job.status
+                                ) }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if job.status == completed_status %}
+                                <a href="/jobs/{{ job.job_id }}/download">
+                                    Скачать PDF
+                                </a>
+
+                            {% elif job.status == error_status %}
+                                <div class="error-text">
+                                    {{ job.error_message }}
+                                </div>
+
+                            {% else %}
+                                <span class="muted">—</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% else %}
+
+        <p>Пока нет ни одной задачи.</p>
+
+        <a class="button" href="/">
+            Создать первую задачу
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
