@@ -42,6 +42,8 @@ resource "terraform_data" "worker_image" {
 
       docker build \
         --platform linux/amd64 \
+        --provenance=false \
+        --sbom=false \
         -f app/worker/Dockerfile \
         -t "${local.worker_image}" \
         .
