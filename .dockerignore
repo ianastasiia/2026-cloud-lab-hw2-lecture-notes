@@ -1,0 +1,13 @@
+.git
+.venv
+terraform
+tests
+/__pycache__
+/*.pyc
+/.env
+/.env.*
+/*.tfstate*
+/*.pem
+/*.key
+/*.mp4
+**/*.pdf
