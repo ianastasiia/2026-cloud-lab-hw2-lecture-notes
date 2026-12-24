@@ -136,8 +136,6 @@ def generate(job):
             "application/pdf",
         )
 
-    cleanup(job_id)
-
     database.update_job(
         job_id,
         status=STATUS_COMPLETED,
@@ -147,6 +145,8 @@ def generate(job):
         lease_owner=None,
         lease_until=None,
     )
+
+    cleanup(job_id)
 
     return None, 0
 

@@ -63,6 +63,11 @@ def start_recognition(object_key):
         "uri": uri,
         "recognitionModel": {
             "model": "general",
+            "languageRestriction": {
+                "restrictionType": "WHITELIST",
+                "languageCode": ["auto"],
+            },
+
             "audioFormat": {
                 "containerAudio": {
                     "containerAudioType": "OGG_OPUS"
