@@ -1,6 +1,7 @@
 import base64
 import logging
 import re
+from flask import Flask, request
 from pathlib import Path
 from datetime import timezone, timedelta
 from urllib.parse import parse_qs
@@ -20,7 +21,11 @@ from app.common.constants import (
 )
 
 
+logging.basicConfig(level=logging.INFO)
+
 logger = logging.getLogger(__name__)
+
+app = Flask(__name__)
 
 templates = Environment(
     loader=FileSystemLoader(
