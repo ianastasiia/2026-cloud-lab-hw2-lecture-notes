@@ -191,7 +191,8 @@ def download(job_id):
 
 def handler(event, context):
     method = event.get("httpMethod", "GET")
-    path = event.get("path", "/")
+    path = event.get("url") or event.get("path", "/")
+    path = path.split("?", 1)[0]
 
     try:
         if method == "GET" and path == "/":
