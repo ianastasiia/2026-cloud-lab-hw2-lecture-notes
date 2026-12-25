@@ -47,7 +47,7 @@ def table_name():
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", name):
         raise ValueError("Некорректное имя таблицы")
 
-    return f"{name}"
+    return f"`{name}`"
 
 
 def get_pool():
