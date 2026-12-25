@@ -125,14 +125,14 @@ def create_job(title, video_url):
     """
 
     execute(query, {
-        "$job_id": job_id,
-        "$created_at": now,
-        "$updated_at": now,
-        "$title": title,
-        "$video_url": video_url,
-        "$status": STATUS_QUEUED,
-        "$stage": STAGE_PREPARE,
-        "$attempts": 0,
+        "$job_id": (job_id, ydb.PrimitiveType.Utf8),
+        "$created_at": (now, ydb.PrimitiveType.Timestamp),
+        "$updated_at": (now, ydb.PrimitiveType.Timestamp),
+        "$title": (title, ydb.PrimitiveType.Utf8),
+        "$video_url": (video_url, ydb.PrimitiveType.Utf8),
+        "$status": (STATUS_QUEUED, ydb.PrimitiveType.Utf8),
+        "$stage": (STAGE_PREPARE, ydb.PrimitiveType.Utf8),
+        "$attempts": (0, ydb.PrimitiveType.Uint32),
     })
 
     return job_id
@@ -250,11 +250,11 @@ def acquire_job(job_id, stage, owner, lease_seconds=570):
     """
 
     execute(query, {
-        "$job_id": job_id,
-        "$stage": stage,
-        "$owner": owner,
-        "$now": now,
-        "$until": until,
+        "$job_id": (job_id, ydb.PrimitiveType.Utf8),
+        "$stage": (stage, ydb.PrimitiveType.Utf8),
+        "$owner": (owner, ydb.PrimitiveType.Utf8),
+        "$now": (now, ydb.PrimitiveType.Timestamp),
+        "$until": (until, ydb.PrimitiveType.Timestamp),
     })
 
     job = get_job(job_id)
