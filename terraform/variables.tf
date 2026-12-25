@@ -27,3 +27,8 @@ variable "zone" {
   type        = string
   default     = "ru-central1-d"
 }
+
+variable "registry_pusher_member" {
+  description = "Пользователь, которому разрешена публикация Docker-образов"
+  type        = string
+}
