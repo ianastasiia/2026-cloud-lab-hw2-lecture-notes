@@ -1,6 +1,7 @@
 resource "yandex_ydb_database_serverless" "notes" {
-  name      = "${var.prefix}-notes-db"
-  folder_id = var.folder_id
+  name        = "${var.prefix}-notes-db"
+  folder_id   = var.folder_id
+  sleep_after = 90
 }
 
 resource "yandex_ydb_table" "jobs" {
